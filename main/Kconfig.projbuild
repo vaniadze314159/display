@@ -1,0 +1,11 @@
+menu "V-display"
+
+    config WIFI_SSID
+        string "WiFi SSID"
+        default ""
+
+    config WIFI_PASS
+        string "WiFi SSID"
+        default ""
+
+endmenu

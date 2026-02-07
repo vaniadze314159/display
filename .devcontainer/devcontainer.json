@@ -1,0 +1,51 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/debian
+{
+	"name": "Debian",
+	"build": {
+		"dockerfile": "Dockerfile"
+	},
+	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+	// "image": "mcr.microsoft.com/devcontainers/base:bullseye",
+	// "features": {		
+	// 	"common": {
+	// 		"username": "automatic",
+	// 		"uid": "automatic",
+	// 		"gid": "automatic",
+	// 		"installZsh": false,
+	// 		"installOhMyZsh": false,
+	// 		"upgradePackages": true,
+	// 		"nonFreePackages": true
+	// 	}
+
+	// },
+	"mounts": [
+		"source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
+		"source=/dev/,target=/dev/,type=bind",
+		"source=/etc/udev/rules.d/,target=/etc/udev/rules.d/,type=bind",
+		"source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,consistency=cached"
+	],
+
+	// Features to add to the dev container. More info: https://containers.dev/features.
+	// "features": {},
+
+	// Use 'forwardPorts' to make a list of ports inside the container available locally.
+	"forwardPorts": [],
+	"runArgs": ["--cap-add=SYS_PTRACE", "--security-opt", "seccomp=unconfined", "--privileged"],
+
+	// Configure tool-specific properties.
+	"customizations": {
+			"vscode": {
+				"extensions": [
+					"ms-vscode.cpptools",
+					"ms-vscode.cpptools-extension-pack",
+					"twxs.cmake",
+					"ms-vscode.cmake-tools"
+				]
+			}
+		},
+
+	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+	"remoteUser": "vscode",
+	"postCreateCommand": "make distclean-idf setup-idf"
+}
